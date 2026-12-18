@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 1500356973252958071}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Mineable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -154,4 +154,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   moveAction: {fileID: -8695446006105127488, guid: fd21939afc45af8428588b16a04ece50, type: 3}
+  jumpAction: {fileID: 0}
   moveSpeed: 5
+  jumpSpeed: 5
