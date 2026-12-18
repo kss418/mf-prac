@@ -42,8 +42,9 @@ public class PlayerMovement : MonoBehaviour
     private void FixedUpdate()
     {
         Vector3 velocity = rb.linearVelocity;
-        velocity.x = moveInput.x * moveSpeed;
-        velocity.z = moveInput.y * moveSpeed;
+        Vector3 move = transform.right * moveInput.x + transform.forward * moveInput.y;
+        velocity.x = move.x * moveSpeed;
+        velocity.z = move.z * moveSpeed;
 
         bool isGrounded = Physics.Raycast(rb.position, Vector3.down, 1.05f);
         if (jumpRequested && isGrounded)
