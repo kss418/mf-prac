@@ -27,9 +27,19 @@
                     "priority": 0
                 },
                 {
-                    "name": "Mine",
+                    "name": "Break",
                     "type": "Button",
                     "id": "e331497a-3dd9-4a8f-961b-2328614e2b01",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Place",
+                    "type": "Button",
+                    "id": "1272ea31-0134-44b3-a16b-6af4edbe712f",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -111,7 +121,18 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Mine",
+                    "action": "Break",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "dec1a17c-f1fc-46a9-8fbe-5f0b705884c2",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Place",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
