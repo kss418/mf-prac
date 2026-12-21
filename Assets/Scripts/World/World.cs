@@ -28,9 +28,14 @@ public class World
         blocks[vec.x, vec.y, vec.z] = block;
     }
 
-    public Vector3Int WorldToBlockIndex(Vector3 vec)
+    public Vector3Int WorldToGrid(Vector3 position)
     {
-        return Vector3Int.FloorToInt(vec);
+        return Vector3Int.FloorToInt(position);
+    }
+
+    public Vector3 GridToWorld(Vector3Int index)
+    {   
+        return (Vector3)index + Vector3.one * 0.5f;
     }
 
     private bool IsOutrange(Vector3Int vec)
