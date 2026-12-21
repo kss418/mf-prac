@@ -4,12 +4,11 @@ using System;
 public class World
 {
     private readonly BlockType[,,] blocks;
-    public event Action<Vector3Int> BlockChanged;
-    private int width, height, depth;
 
-    public int Width { get; }
-    public int Height { get; }
-    public int Depth { get; }
+    public event Action<Vector3Int> blockChanged;
+    public int width { get; }
+    public int height { get; }
+    public int depth { get; }
 
     public World(int width, int height, int depth)
     {
@@ -31,7 +30,7 @@ public class World
         if (IsOutOfRange(vec) || GetBlock(vec) == type)
             return;
         blocks[vec.x, vec.y, vec.z] = type;
-        BlockChanged?.Invoke(vec);
+        blockChanged?.Invoke(vec);
     }
 
     public bool TryPlaceBlock(Vector3Int index, BlockType type)

@@ -14,9 +14,9 @@ public class WorldManager : MonoBehaviour
     }
     void Start()
     {
-        for (int x = 0; x < world.Width; x++)
+        for (int x = 0; x < world.width; x++)
         {
-            for (int z = 0; z < world.Depth; z++)
+            for (int z = 0; z < world.depth; z++)
             {
                 world.SetBlock(new Vector3Int(x, 0, z), BlockType.Stone);
                 world.SetBlock(new Vector3Int(x, 1, z), BlockType.Dirt);

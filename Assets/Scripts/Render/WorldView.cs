@@ -12,14 +12,14 @@ public class WorldView : MonoBehaviour
     public void Initialize(World world)
     {
         this.world = world;
-        blockView = new GameObject[world.Width, world.Height, world.Depth];
-        world.BlockChanged += RenderBlock;
+        blockView = new GameObject[world.width, world.height, world.depth];
+        world.blockChanged += RenderBlock;
     }
 
     void OnDestroy()
     {
         if (world != null)
-            world.BlockChanged -= RenderBlock;       
+            world.blockChanged -= RenderBlock;       
     }
 
     void RenderBlock(Vector3Int index)
