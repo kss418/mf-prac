@@ -1,9 +1,11 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using System;
 
 public class World
 {
     private readonly BlockType[,,] blocks;
+    public event Action<Vector3Int> BlockChanged;
     private int width, height, depth;
 
     public World(int width, int height, int depth)
@@ -23,19 +25,10 @@ public class World
 
     public void SetBlock(Vector3Int vec, BlockType block)
     {
-        if (IsOutrange(vec))
+        if (IsOutrange(vec) || GetBlock(vec) == block)
             return;
         blocks[vec.x, vec.y, vec.z] = block;
-    }
-
-    public Vector3Int WorldToGrid(Vector3 position)
-    {
-        return Vector3Int.FloorToInt(position);
-    }
-
-    public Vector3 GridToWorld(Vector3Int index)
-    {   
-        return (Vector3)index + Vector3.one * 0.5f;
+        BlockChanged?.Invoke(vec);
     }
 
     private bool IsOutrange(Vector3Int vec)

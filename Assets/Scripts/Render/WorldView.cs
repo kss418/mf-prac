@@ -4,6 +4,7 @@ using UnityEngine;
 public class WorldView : MonoBehaviour
 {
     private World world;
+    private GameObject[,,] blockView;
     [SerializeField] private GameObject blockPrefab;
     [SerializeField] private Material dirtMaterial;
     [SerializeField] private Material stoneMaterial;
@@ -11,11 +12,13 @@ public class WorldView : MonoBehaviour
     void Start()
     {
         world = new World(16, 8, 16);
+        blockView = new GameObject[16, 8, 16];
+        world.BlockChanged += RenderBlock;
         for (int x = 0;x < 16;x++)
         {
-            for (int y = 0;y < 8; y++)
+            for (int y = 0;y < 8;y++)
             {
-                for (int z = 0;z < 16; z++)
+                for (int z = 0;z < 16;z++)
                 {
                     Vector3Int now = new Vector3Int(x, y, z);
 
@@ -34,47 +37,45 @@ public class WorldView : MonoBehaviour
                 }
             }
         }
-
-        for (int x = 0;x < 16;x++)
-        {
-            for (int y = 0;y < 8;y++)
-            {
-                for (int z = 0;z < 16;z++)
-                {
-                    Vector3Int now = new Vector3Int(x, y, z);
-                    RenderBlock(now);
-                }
-            }
-        }
     }
 
-    void Update()
+    void OnDestroy()
     {
-        for (int x = 0;x < 16;x++)
-        {
-            for (int y = 0;y < 8;y++)
-            {
-                for (int z = 0;z < 16;z++)
-                {
-                    Vector3Int now = new Vector3Int(x, y, z);
-                    //RenderBlock(now);
-                }
-            }
-        }
+        if (world != null)
+            world.BlockChanged -= RenderBlock;       
+    }
+    
+    void RenderBlock(Vector3Int index)
+    {
+        DeleteBlock(index);
+        CreateBlock(index);
     }
 
-    void RenderBlock(Vector3Int index)
+    void DeleteBlock(Vector3Int index)
+    {
+        GameObject block = blockView[index.x, index.y, index.z];
+        if (block == null)
+            return;
+
+        Destroy(block);
+        blockView[index.x, index.y, index.z] = null;
+    }
+
+    void CreateBlock(Vector3Int index)
     {
         BlockType type = world.GetBlock(index);
         if (type == BlockType.Air)
             return;
 
-        GameObject block = Instantiate(blockPrefab, world.WorldToGrid(index), Quaternion.identity);
+        Vector3 position = WorldUtility.GridToWorld(index);
+        GameObject block = Instantiate(blockPrefab, position, Quaternion.identity);
         Renderer renderer = block.GetComponent<Renderer>();
 
         if (type == BlockType.Dirt)
             renderer.sharedMaterial = dirtMaterial;
         else if (type == BlockType.Stone)
             renderer.sharedMaterial = stoneMaterial;
+
+        blockView[index.x, index.y, index.z] = block;
     }
 }
