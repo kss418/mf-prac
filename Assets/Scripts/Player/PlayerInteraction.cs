@@ -6,10 +6,14 @@ public class PlayerInteraction : MonoBehaviour
 {
     [SerializeField] private InputActionReference breakAction;
     [SerializeField] private InputActionReference placeAction;
-    [SerializeField] private GameObject blockPrefab;
     [SerializeField] private float maxDistance = 3f;
     private bool breakRequested;
     private bool placeRequested;
+    private World world;
+    public void Initialize(World world)
+    {
+        this.world = world;
+    }
 
     void OnEnable()
     {
@@ -57,22 +61,20 @@ public class PlayerInteraction : MonoBehaviour
         {
             return;
         }
-
-        Destroy(hit.collider.gameObject);
+        
+        Vector3Int index = WorldUtility.WorldToGrid(hit.transform.position);
+        world.SetBlock(index, BlockType.Air);
     }
 
     void PlaceBlock(RaycastHit hit)
     {
         Vector3 point = hit.point + hit.normal * 0.01f;
-        Vector3 position = new Vector3(
-            Mathf.Floor(point.x) + 0.5f,
-            Mathf.Floor(point.y) + 0.5f,
-            Mathf.Floor(point.z) + 0.5f
-        );
+        Vector3Int index = WorldUtility.WorldToGrid(point);
+        Vector3 center = WorldUtility.GridToWorld(index);
 
-        if (Physics.CheckBox(position, Vector3.one * 0.49f))
+        if (Physics.CheckBox(center, Vector3.one * 0.49f))
             return;
 
-        Instantiate(blockPrefab, position, Quaternion.identity);
+        world.TryPlaceBlock(index, BlockType.Stone);
     }
 }

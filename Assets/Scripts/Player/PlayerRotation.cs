@@ -6,10 +6,6 @@ public class PlayerRotation : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 0.5f;
     private Vector2 deltaMouseInput;
-    void Start()
-    {
-        
-    }
 
     void Update()
     {

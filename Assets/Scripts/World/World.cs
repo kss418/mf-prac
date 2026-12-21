@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 using System;
 
@@ -7,6 +6,10 @@ public class World
     private readonly BlockType[,,] blocks;
     public event Action<Vector3Int> BlockChanged;
     private int width, height, depth;
+
+    public int Width { get; }
+    public int Height { get; }
+    public int Depth { get; }
 
     public World(int width, int height, int depth)
     {
@@ -18,20 +21,32 @@ public class World
 
     public BlockType GetBlock(Vector3Int vec)
     {
-        if (IsOutrange(vec))
+        if (IsOutOfRange(vec))
             return BlockType.Air;
         return blocks[vec.x, vec.y, vec.z];
     }
 
-    public void SetBlock(Vector3Int vec, BlockType block)
+    public void SetBlock(Vector3Int vec, BlockType type)
     {
-        if (IsOutrange(vec) || GetBlock(vec) == block)
+        if (IsOutOfRange(vec) || GetBlock(vec) == type)
             return;
-        blocks[vec.x, vec.y, vec.z] = block;
+        blocks[vec.x, vec.y, vec.z] = type;
         BlockChanged?.Invoke(vec);
     }
 
-    private bool IsOutrange(Vector3Int vec)
+    public bool TryPlaceBlock(Vector3Int index, BlockType type)
+    {
+        if (IsOutOfRange(index) || GetBlock(index) != BlockType.Air)
+            return false;
+        
+        if (type == BlockType.Air)
+            return false;
+
+        SetBlock(index, type);
+        return true;
+    }
+
+    private bool IsOutOfRange(Vector3Int vec)
     {
         if (vec.x < 0 || vec.y < 0 || vec.z < 0)
             return true;

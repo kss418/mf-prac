@@ -3,40 +3,17 @@ using UnityEngine;
 
 public class WorldView : MonoBehaviour
 {
-    private World world;
     private GameObject[,,] blockView;
     [SerializeField] private GameObject blockPrefab;
     [SerializeField] private Material dirtMaterial;
     [SerializeField] private Material stoneMaterial;
-    
-    void Start()
-    {
-        world = new World(16, 8, 16);
-        blockView = new GameObject[16, 8, 16];
-        world.BlockChanged += RenderBlock;
-        for (int x = 0;x < 16;x++)
-        {
-            for (int y = 0;y < 8;y++)
-            {
-                for (int z = 0;z < 16;z++)
-                {
-                    Vector3Int now = new Vector3Int(x, y, z);
+    private World world;
 
-                    if (y == 0)
-                    {
-                        world.SetBlock(now, BlockType.Stone);
-                    }
-                    else if (y == 1)
-                    {
-                        world.SetBlock(now, BlockType.Dirt);
-                    }
-                    else
-                    {
-                        world.SetBlock(now, BlockType.Air);
-                    }
-                }
-            }
-        }
+    public void Initialize(World world)
+    {
+        this.world = world;
+        blockView = new GameObject[world.Width, world.Height, world.Depth];
+        world.BlockChanged += RenderBlock;
     }
 
     void OnDestroy()
@@ -44,7 +21,7 @@ public class WorldView : MonoBehaviour
         if (world != null)
             world.BlockChanged -= RenderBlock;       
     }
-    
+
     void RenderBlock(Vector3Int index)
     {
         DeleteBlock(index);
