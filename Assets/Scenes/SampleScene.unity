@@ -301,6 +301,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WorldManager
   worldRenderer: {fileID: 1191847078}
   playerInteraction: {fileID: 946622822}
+  chunkWidth: 16
+  chunkHeight: 16
+  chunkDepth: 16
 --- !u!4 &351145221
 Transform:
   m_ObjectHideFlags: 0
@@ -310,7 +313,7 @@ Transform:
   m_GameObject: {fileID: 351145219}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 11.96392, y: 0, z: 3.99246}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -571,7 +574,7 @@ Transform:
   m_GameObject: {fileID: 1191847077}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 11.96392, y: 0, z: 3.99246}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -716,15 +719,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8464318773034660100, guid: a104f32f5a8c8704a9a5aeafc0725ae5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 19
+      value: 22.81
       objectReference: {fileID: 0}
     - target: {fileID: 8464318773034660100, guid: a104f32f5a8c8704a9a5aeafc0725ae5, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1
+      value: 3.39
       objectReference: {fileID: 0}
     - target: {fileID: 8464318773034660100, guid: a104f32f5a8c8704a9a5aeafc0725ae5, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 8.40056
+      value: 2.53
       objectReference: {fileID: 0}
     - target: {fileID: 8464318773034660100, guid: a104f32f5a8c8704a9a5aeafc0725ae5, type: 3}
       propertyPath: m_LocalRotation.w

@@ -16,15 +16,9 @@ public class WorldManager : MonoBehaviour
         worldRenderer.Initialize(world);
         playerInteraction.Initialize(world);
     }
+
     void Start()
     {
-        for (int x = 0; x < 8; x++)
-        {
-            for (int z = 0; z < 8; z++)
-            {
-                world.SetBlock(new Vector3Int(x, 0, z), BlockType.Stone);
-                world.SetBlock(new Vector3Int(x, 1, z), BlockType.Dirt);
-            }
-        }
+        world.SetBlock(new Vector3Int(20, 0, 5), BlockType.Stone);
     }
 }

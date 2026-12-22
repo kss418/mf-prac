@@ -62,7 +62,7 @@ public class PlayerInteraction : MonoBehaviour
             return;
         }
         
-        Vector3Int index = WorldUtility.WorldToGrid(hit.transform.position);
+        Vector3Int index = WorldUtility.WorldToGrid(hit.point - hit.normal * 0.01f);
         world.SetBlock(index, BlockType.Air);
     }
 

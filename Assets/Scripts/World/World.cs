@@ -22,7 +22,6 @@ public class World
     {   
         if (!chunks.TryGetValue(GridToChunk(index), out Chunk chunk))
             return BlockType.Air;
-
         return chunk.GetBlock(GridToLocalIndex(index));
     }
 
@@ -50,7 +49,7 @@ public class World
 
     public Vector3Int GridToLocalIndex(Vector3Int index)
     {
-        Vector3Int chunkIndex =  GridToChunk(index);
+        Vector3Int chunkIndex = GridToChunk(index);
         return new Vector3Int(
             index.x - chunkIndex.x * chunkWidth,
             index.y - chunkIndex.y * chunkHeight,
@@ -66,6 +65,24 @@ public class World
         );
     }
 
+    public Vector3Int ChunkToGrid(Vector3Int chunkIndex)
+    {
+        return new Vector3Int(
+            chunkIndex.x * chunkWidth,
+            chunkIndex.y * chunkHeight,
+            chunkIndex.z * chunkDepth
+        );
+    }
+
+    public bool IsOutOfRange(Vector3Int index)
+    {
+        if (index.x < 0 || index.y < 0 || index.z < 0)
+            return true;
+        if (index.x >= chunkWidth || index.y >= chunkHeight || index.z >= chunkDepth)
+            return true;
+        return false;
+    }
+    
     private Chunk GetChunk(Vector3Int chunkIndex)
     {
         if (!chunks.TryGetValue(chunkIndex, out Chunk chunk))

@@ -8,7 +8,7 @@ public class WorldRenderer : MonoBehaviour
     [SerializeField] private Material dirtMaterial;
     [SerializeField] private Material stoneMaterial;
     private World world;
-    private readonly Dictionary<Vector3Int, ChunkView> chunks = new();
+    private readonly Dictionary<Vector3Int, ChunkRenderer> chunks = new();
 
     public void Initialize(World world)
     {
@@ -24,58 +24,30 @@ public class WorldRenderer : MonoBehaviour
 
     public void RenderBlock(Vector3Int index)
     {
-        DeleteBlock(index);
-        CreateBlock(index);
+        GetChunkRenderer(index).RenderMesh();
     }
 
-    public GameObject GetBlockObject(Vector3Int index)
+    public ChunkRenderer GetChunkRenderer(Vector3Int index)
     {   
-        if (!chunks.TryGetValue(world.GridToChunk(index), out ChunkView chunk))
-            return null;
-
-        return chunk.GetBlock(world.GridToLocalIndex(index));
-    }
-
-    public void SetBlockObject(Vector3Int index, GameObject block)
-    {
-        ChunkView chunk = GetChunk(world.GridToChunk(index));
-        chunk.SetBlock(world.GridToLocalIndex(index), block);
-    }
-
-    private ChunkView GetChunk(Vector3Int chunkIndex)
-    {
-        if (!chunks.TryGetValue(chunkIndex, out ChunkView chunk))
-        {
-            chunk = new ChunkView(world.chunkWidth, world.chunkHeight, world.chunkDepth);
-            chunks.Add(chunkIndex, chunk);
-        }
+        Vector3Int chunkIndex = world.GridToChunk(index);
+        if (!chunks.TryGetValue(chunkIndex, out ChunkRenderer chunk))
+            chunk = CreateChunkRenderer(chunkIndex);
         return chunk;
     }
-    private void DeleteBlock(Vector3Int index)
+
+    private ChunkRenderer CreateChunkRenderer(Vector3Int chunkIndex)
     {
-        GameObject block = GetBlockObject(index);
-        if (block == null)
-            return;
+        GameObject obj = new GameObject($"Chunk {chunkIndex}");
 
-        Destroy(block);
-        SetBlockObject(index, null);
-    }
+        obj.transform.SetParent(transform, false);
+        obj.transform.localPosition = world.ChunkToGrid(chunkIndex);
+        obj.tag = "Mineable";
 
-    private void CreateBlock(Vector3Int index)
-    {
-        BlockType type = world.GetBlock(index);
-        if (type == BlockType.Air)
-            return;
+        ChunkRenderer chunk = obj.AddComponent<ChunkRenderer>();
+        chunk.Initialize(world, chunkIndex);
 
-        Vector3 position = WorldUtility.GridToWorld(index);
-        GameObject block = Instantiate(blockPrefab, position, Quaternion.identity);
-        Renderer renderer = block.GetComponent<Renderer>();
-
-        if (type == BlockType.Dirt)
-            renderer.sharedMaterial = dirtMaterial;
-        else if (type == BlockType.Stone)
-            renderer.sharedMaterial = stoneMaterial;
-
-        SetBlockObject(index, block);
+        obj.GetComponent<MeshRenderer>().sharedMaterial = stoneMaterial;
+        chunks.Add(chunkIndex, chunk);
+        return chunk;
     }
 }
