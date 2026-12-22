@@ -299,7 +299,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45a12595e4e2b4149a228f6d1bf16030, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorldManager
-  worldView: {fileID: 1191847078}
+  worldRenderer: {fileID: 1191847078}
   playerInteraction: {fileID: 946622822}
 --- !u!4 &351145221
 Transform:
@@ -541,7 +541,7 @@ GameObject:
   - component: {fileID: 1191847079}
   - component: {fileID: 1191847078}
   m_Layer: 0
-  m_Name: WorldView
+  m_Name: WorldRenderer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -558,7 +558,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d66c9a8fb172a5a409abf5f96cbcb5bf, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WorldView
+  m_EditorClassIdentifier: Assembly-CSharp::WorldRenderer
   blockPrefab: {fileID: 5240776196536365814, guid: 4efcba2078d286249a386079e569238f, type: 3}
   dirtMaterial: {fileID: 2100000, guid: c583f4fd39fa738498fc78b050bc336e, type: 2}
   stoneMaterial: {fileID: 2100000, guid: 727a87e6981480c4cbfa47612e71e606, type: 2}

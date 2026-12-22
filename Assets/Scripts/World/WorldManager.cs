@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class WorldManager : MonoBehaviour
 {
-    [SerializeField] private WorldView worldView;
+    [SerializeField] private WorldRenderer worldRenderer;
     [SerializeField] private PlayerInteraction playerInteraction;
     [SerializeField] private int chunkWidth = 16;
     [SerializeField] private int chunkHeight = 16;
@@ -13,7 +13,7 @@ public class WorldManager : MonoBehaviour
     void Awake()
     {
         world = new World(chunkWidth, chunkHeight, chunkDepth);
-        worldView.Initialize(world);
+        worldRenderer.Initialize(world);
         playerInteraction.Initialize(world);
     }
     void Start()

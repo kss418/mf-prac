@@ -28,21 +28,12 @@ public class World
 
     public void SetBlock(Vector3Int index, BlockType type)
     {
+        if (GetBlock(index) == type)
+            return;
+
         Chunk chunk = GetChunk(GridToChunk(index));
         chunk.SetBlock(GridToLocalIndex(index), type);
         blockChanged?.Invoke(index);
-    }
-
-    public GameObject GetBlockView(Vector3Int index)
-    {
-        Chunk chunk = GetChunk(GridToChunk(index));
-        return chunk.GetBlockView(GridToLocalIndex(index));
-    }
-
-    public void SetBlockView(Vector3Int index, GameObject gameObject)
-    {
-        Chunk chunk = GetChunk(GridToChunk(index));
-        chunk.SetBlockView(GridToLocalIndex(index), gameObject);
     }
 
     public bool TryPlaceBlock(Vector3Int index, BlockType type)
@@ -57,6 +48,24 @@ public class World
         return true;
     }
 
+    public Vector3Int GridToLocalIndex(Vector3Int index)
+    {
+        Vector3Int chunkIndex =  GridToChunk(index);
+        return new Vector3Int(
+            index.x - chunkIndex.x * chunkWidth,
+            index.y - chunkIndex.y * chunkHeight,
+            index.z - chunkIndex.z * chunkDepth
+        );
+    }
+    public Vector3Int GridToChunk(Vector3Int index)
+    {
+        return new Vector3Int(
+            FloorDiv(index.x, chunkWidth),
+            FloorDiv(index.y, chunkHeight),
+            FloorDiv(index.z, chunkDepth)
+        );
+    }
+
     private Chunk GetChunk(Vector3Int chunkIndex)
     {
         if (!chunks.TryGetValue(chunkIndex, out Chunk chunk))
@@ -67,25 +76,7 @@ public class World
         return chunk;
     }
 
-    private Vector3Int GridToLocalIndex(Vector3Int index)
-    {
-        Vector3Int chunkIndex =  GridToChunk(index);
-        return new Vector3Int(
-            index.x - chunkIndex.x * chunkWidth,
-            index.y - chunkIndex.y * chunkHeight,
-            index.z - chunkIndex.z * chunkDepth
-        );
-    }
-    private Vector3Int GridToChunk(Vector3Int index)
-    {
-        return new Vector3Int(
-            FloorDiv(index.x, chunkWidth),
-            FloorDiv(index.y, chunkHeight),
-            FloorDiv(index.z, chunkDepth)
-        );
-    }
-
-    private int FloorDiv(int value, int divisor)
+    private static int FloorDiv(int value, int divisor)
     {
         return value / divisor - (value % divisor < 0 ? 1 : 0);
     }
