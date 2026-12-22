@@ -1,41 +1,53 @@
 using UnityEngine;
 using System;
+using System.Collections.Generic;
 
 public class World
 {
-    private readonly BlockType[,,] blocks;
+    private readonly Dictionary<Vector3Int, Chunk> chunks = new();
 
     public event Action<Vector3Int> blockChanged;
-    public int width { get; }
-    public int height { get; }
-    public int depth { get; }
+    public int chunkWidth { get; }
+    public int chunkHeight { get; }
+    public int chunkDepth { get; }
 
-    public World(int width, int height, int depth)
+    public World(int chunkWidth, int chunkHeight, int chunkDepth)
     {
-        blocks = new BlockType[width, height, depth];
-        this.width = width;
-        this.height = height;
-        this.depth = depth;
+        this.chunkWidth = chunkWidth;
+        this.chunkHeight = chunkHeight;
+        this.chunkDepth = chunkDepth;
     }
 
-    public BlockType GetBlock(Vector3Int vec)
-    {
-        if (IsOutOfRange(vec))
+    public BlockType GetBlock(Vector3Int index)
+    {   
+        if (!chunks.TryGetValue(GridToChunk(index), out Chunk chunk))
             return BlockType.Air;
-        return blocks[vec.x, vec.y, vec.z];
+
+        return chunk.GetBlock(GridToLocalIndex(index));
     }
 
-    public void SetBlock(Vector3Int vec, BlockType type)
+    public void SetBlock(Vector3Int index, BlockType type)
     {
-        if (IsOutOfRange(vec) || GetBlock(vec) == type)
-            return;
-        blocks[vec.x, vec.y, vec.z] = type;
-        blockChanged?.Invoke(vec);
+        Chunk chunk = GetChunk(GridToChunk(index));
+        chunk.SetBlock(GridToLocalIndex(index), type);
+        blockChanged?.Invoke(index);
+    }
+
+    public GameObject GetBlockView(Vector3Int index)
+    {
+        Chunk chunk = GetChunk(GridToChunk(index));
+        return chunk.GetBlockView(GridToLocalIndex(index));
+    }
+
+    public void SetBlockView(Vector3Int index, GameObject gameObject)
+    {
+        Chunk chunk = GetChunk(GridToChunk(index));
+        chunk.SetBlockView(GridToLocalIndex(index), gameObject);
     }
 
     public bool TryPlaceBlock(Vector3Int index, BlockType type)
     {
-        if (IsOutOfRange(index) || GetBlock(index) != BlockType.Air)
+        if (GetBlock(index) != BlockType.Air)
             return false;
         
         if (type == BlockType.Air)
@@ -45,12 +57,36 @@ public class World
         return true;
     }
 
-    private bool IsOutOfRange(Vector3Int vec)
+    private Chunk GetChunk(Vector3Int chunkIndex)
     {
-        if (vec.x < 0 || vec.y < 0 || vec.z < 0)
-            return true;
-        if (vec.x >= width || vec.y >= height || vec.z >= depth)
-            return true;
-        return false;
+        if (!chunks.TryGetValue(chunkIndex, out Chunk chunk))
+        {
+            chunk = new Chunk(chunkWidth, chunkHeight, chunkDepth);
+            chunks.Add(chunkIndex, chunk);
+        }
+        return chunk;
+    }
+
+    private Vector3Int GridToLocalIndex(Vector3Int index)
+    {
+        Vector3Int chunkIndex =  GridToChunk(index);
+        return new Vector3Int(
+            index.x - chunkIndex.x * chunkWidth,
+            index.y - chunkIndex.y * chunkHeight,
+            index.z - chunkIndex.z * chunkDepth
+        );
+    }
+    private Vector3Int GridToChunk(Vector3Int index)
+    {
+        return new Vector3Int(
+            FloorDiv(index.x, chunkWidth),
+            FloorDiv(index.y, chunkHeight),
+            FloorDiv(index.z, chunkDepth)
+        );
+    }
+
+    private int FloorDiv(int value, int divisor)
+    {
+        return value / divisor - (value % divisor < 0 ? 1 : 0);
     }
 }   

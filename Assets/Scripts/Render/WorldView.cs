@@ -3,7 +3,6 @@ using UnityEngine;
 
 public class WorldView : MonoBehaviour
 {
-    private GameObject[,,] blockView;
     [SerializeField] private GameObject blockPrefab;
     [SerializeField] private Material dirtMaterial;
     [SerializeField] private Material stoneMaterial;
@@ -12,7 +11,6 @@ public class WorldView : MonoBehaviour
     public void Initialize(World world)
     {
         this.world = world;
-        blockView = new GameObject[world.width, world.height, world.depth];
         world.blockChanged += RenderBlock;
     }
 
@@ -30,12 +28,12 @@ public class WorldView : MonoBehaviour
 
     void DeleteBlock(Vector3Int index)
     {
-        GameObject block = blockView[index.x, index.y, index.z];
+        GameObject block = world.GetBlockView(index);
         if (block == null)
             return;
 
         Destroy(block);
-        blockView[index.x, index.y, index.z] = null;
+        world.SetBlockView(index, null);
     }
 
     void CreateBlock(Vector3Int index)
@@ -53,6 +51,6 @@ public class WorldView : MonoBehaviour
         else if (type == BlockType.Stone)
             renderer.sharedMaterial = stoneMaterial;
 
-        blockView[index.x, index.y, index.z] = block;
+        world.SetBlockView(index, block);
     }
 }

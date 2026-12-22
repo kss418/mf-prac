@@ -4,19 +4,23 @@ public class WorldManager : MonoBehaviour
 {
     [SerializeField] private WorldView worldView;
     [SerializeField] private PlayerInteraction playerInteraction;
+    [SerializeField] private int chunkWidth = 16;
+    [SerializeField] private int chunkHeight = 16;
+    [SerializeField] private int chunkDepth = 16;
+
     private World world;
 
     void Awake()
     {
-        world = new World(16, 8, 16);
+        world = new World(chunkWidth, chunkHeight, chunkDepth);
         worldView.Initialize(world);
         playerInteraction.Initialize(world);
     }
     void Start()
     {
-        for (int x = 0; x < world.width; x++)
+        for (int x = 0; x < 8; x++)
         {
-            for (int z = 0; z < world.depth; z++)
+            for (int z = 0; z < 8; z++)
             {
                 world.SetBlock(new Vector3Int(x, 0, z), BlockType.Stone);
                 world.SetBlock(new Vector3Int(x, 1, z), BlockType.Dirt);
