@@ -27,7 +27,7 @@ public class ChunkRenderer : MonoBehaviour
         BuildMesh();
         chunkMeshBuilder.ApplyMesh(mesh);
         mesh.RecalculateNormals();
-        GetComponent<MeshCollider>().sharedMesh = mesh;
+        GetComponent<MeshCollider>().sharedMesh = mesh.vertexCount > 0 ? mesh : null;
     }
 
     private void BuildMesh()
