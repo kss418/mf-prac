@@ -9,27 +9,36 @@ public class WorldRenderer : MonoBehaviour
     [SerializeField] private Material stoneMaterial;
     private World world;
     private readonly Dictionary<Vector3Int, ChunkRenderer> chunks = new();
+    private readonly HashSet<Vector3Int> dirtyChunks = new();
 
     public void Initialize(World world)
     {
         this.world = world;
-        world.blockChanged += RenderBlock;
+        world.blockChanged += AddDirtyChunks;
     }
 
     void OnDestroy()
     {
         if (world != null)
-            world.blockChanged -= RenderBlock;       
+            world.blockChanged -= AddDirtyChunks;       
     }
 
-    public void RenderBlock(Vector3Int index)
+    void Update()
     {
-        GetChunkRenderer(index).RenderMesh();
+        foreach (Vector3Int chunkIndex in dirtyChunks)
+        {
+            GetChunkRenderer(chunkIndex).RenderMesh();
+        }
+        dirtyChunks.Clear();
     }
 
-    public ChunkRenderer GetChunkRenderer(Vector3Int index)
+    private void AddDirtyChunks(Vector3Int index)
+    {
+        dirtyChunks.Add(world.GridToChunk(index));
+    }
+
+    public ChunkRenderer GetChunkRenderer(Vector3Int chunkIndex)
     {   
-        Vector3Int chunkIndex = world.GridToChunk(index);
         if (!chunks.TryGetValue(chunkIndex, out ChunkRenderer chunk))
             chunk = CreateChunkRenderer(chunkIndex);
         return chunk;
