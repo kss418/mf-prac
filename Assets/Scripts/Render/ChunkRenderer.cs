@@ -11,11 +11,11 @@ public class ChunkRenderer : MonoBehaviour
     private World world;
     private ChunkMeshBuilder chunkMeshBuilder;
 
-    public void Initialize(World world, Vector3Int chunkIndex)
+    public void Initialize(World world, Vector3Int chunkIndex, AtlasManager atlasManager)
     {
         this.world = world;
         this.chunkIndex = chunkIndex;
-        chunkMeshBuilder = new ChunkMeshBuilder();
+        chunkMeshBuilder = new ChunkMeshBuilder(atlasManager);
         mesh = new Mesh();
         GetComponent<MeshFilter>().sharedMesh = mesh;
     }
@@ -40,22 +40,23 @@ public class ChunkRenderer : MonoBehaviour
                 {
                     Vector3Int localIndex = new Vector3Int(x, y, z);
                     Vector3Int globalIndex = world.ChunkToGrid(chunkIndex) + localIndex;
+                    BlockType type = world.GetBlock(globalIndex);
 
-                    if (world.GetBlock(globalIndex) == BlockType.Air)
+                    if (type == BlockType.Air)
                         continue;
 
                     if (world.GetBlock(globalIndex + Vector3Int.left) == BlockType.Air)
-                        chunkMeshBuilder.AddLeft(localIndex);
+                        chunkMeshBuilder.AddLeft(localIndex, type);
                     if (world.GetBlock(globalIndex + Vector3Int.right) == BlockType.Air)
-                        chunkMeshBuilder.AddRight(localIndex);
+                        chunkMeshBuilder.AddRight(localIndex, type);
                     if (world.GetBlock(globalIndex + Vector3Int.forward) == BlockType.Air)
-                        chunkMeshBuilder.AddFront(localIndex);
+                        chunkMeshBuilder.AddFront(localIndex, type);
                     if (world.GetBlock(globalIndex + Vector3Int.back) == BlockType.Air)
-                        chunkMeshBuilder.AddBack(localIndex);
+                        chunkMeshBuilder.AddBack(localIndex, type);
                     if (world.GetBlock(globalIndex + Vector3Int.up) == BlockType.Air)
-                        chunkMeshBuilder.AddTop(localIndex);
+                        chunkMeshBuilder.AddTop(localIndex, type);
                     if (world.GetBlock(globalIndex + Vector3Int.down) == BlockType.Air)
-                        chunkMeshBuilder.AddBottom(localIndex);
+                        chunkMeshBuilder.AddBottom(localIndex, type);
                 }
             }
         }

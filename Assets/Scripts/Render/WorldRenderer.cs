@@ -6,6 +6,7 @@ public class WorldRenderer : MonoBehaviour
 {
     [SerializeField] private Material dirtMaterial;
     [SerializeField] private Material stoneMaterial;
+    [SerializeField] private AtlasManager atlasManager;
     private World world;
     private readonly Dictionary<Vector3Int, ChunkRenderer> chunks = new();
     private readonly HashSet<Vector3Int> dirtyChunks = new();
@@ -67,9 +68,9 @@ public class WorldRenderer : MonoBehaviour
         obj.tag = "Mineable";
 
         ChunkRenderer chunk = obj.AddComponent<ChunkRenderer>();
-        chunk.Initialize(world, chunkIndex);
+        chunk.Initialize(world, chunkIndex, atlasManager);
 
-        obj.GetComponent<MeshRenderer>().sharedMaterial = stoneMaterial;
+        obj.GetComponent<MeshRenderer>().sharedMaterial = atlasManager.material;
         chunks.Add(chunkIndex, chunk);
         return chunk;
     }
