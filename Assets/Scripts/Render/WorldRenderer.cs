@@ -4,7 +4,6 @@ using System.Collections.Generic;
 
 public class WorldRenderer : MonoBehaviour
 {
-    [SerializeField] private GameObject blockPrefab;
     [SerializeField] private Material dirtMaterial;
     [SerializeField] private Material stoneMaterial;
     private World world;
@@ -23,21 +22,36 @@ public class WorldRenderer : MonoBehaviour
             world.blockChanged -= AddDirtyChunks;       
     }
 
-    void Update()
+    void LateUpdate()
     {
         foreach (Vector3Int chunkIndex in dirtyChunks)
         {
-            GetChunkRenderer(chunkIndex).RenderMesh();
+            ChunkRenderer renderer = TryGetChunkRenderer(chunkIndex);
+            if (renderer != null)
+                renderer.RenderMesh();
+            
         }
         dirtyChunks.Clear();
     }
 
     private void AddDirtyChunks(Vector3Int index)
     {
-        dirtyChunks.Add(world.GridToChunk(index));
+        Vector3Int chunkIndex = world.GridToChunk(index);
+        GetChunkRenderer(chunkIndex);
+        dirtyChunks.Add(chunkIndex);
+
+        foreach (var dir in Vector3IntUtility.faceDirections)
+            dirtyChunks.Add(world.GridToChunk(index + dir));
     }
 
-    public ChunkRenderer GetChunkRenderer(Vector3Int chunkIndex)
+    private ChunkRenderer TryGetChunkRenderer(Vector3Int chunkIndex)
+    {
+        if (!chunks.TryGetValue(chunkIndex, out ChunkRenderer chunk))
+            return null;
+        return chunk;
+    }
+
+    private ChunkRenderer GetChunkRenderer(Vector3Int chunkIndex)
     {   
         if (!chunks.TryGetValue(chunkIndex, out ChunkRenderer chunk))
             chunk = CreateChunkRenderer(chunkIndex);
