@@ -301,6 +301,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WorldManager
   worldRenderer: {fileID: 1191847078}
   playerInteraction: {fileID: 946622822}
+  worldGenerator:
+    frequency: 0.05
+    amplitude: 10
+    baseHeight: 3
   chunkWidth: 16
   chunkHeight: 16
   chunkDepth: 16
@@ -562,9 +566,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d66c9a8fb172a5a409abf5f96cbcb5bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorldRenderer
-  blockPrefab: {fileID: 5240776196536365814, guid: 4efcba2078d286249a386079e569238f, type: 3}
   dirtMaterial: {fileID: 2100000, guid: c583f4fd39fa738498fc78b050bc336e, type: 2}
   stoneMaterial: {fileID: 2100000, guid: 727a87e6981480c4cbfa47612e71e606, type: 2}
+  atlasManager:
+    width: 2
+    height: 1
+    _material: {fileID: 2100000, guid: 28b0197bc1e8455bbfc11dcb0dfa9546, type: 2}
 --- !u!4 &1191847079
 Transform:
   m_ObjectHideFlags: 0
@@ -719,15 +726,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8464318773034660100, guid: a104f32f5a8c8704a9a5aeafc0725ae5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 22.81
+      value: 32
       objectReference: {fileID: 0}
     - target: {fileID: 8464318773034660100, guid: a104f32f5a8c8704a9a5aeafc0725ae5, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.39
+      value: 16
       objectReference: {fileID: 0}
     - target: {fileID: 8464318773034660100, guid: a104f32f5a8c8704a9a5aeafc0725ae5, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 2.53
+      value: 32
       objectReference: {fileID: 0}
     - target: {fileID: 8464318773034660100, guid: a104f32f5a8c8704a9a5aeafc0725ae5, type: 3}
       propertyPath: m_LocalRotation.w

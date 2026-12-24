@@ -4,6 +4,7 @@ public class WorldManager : MonoBehaviour
 {
     [SerializeField] private WorldRenderer worldRenderer;
     [SerializeField] private PlayerInteraction playerInteraction;
+    [SerializeField] private WorldGenerator worldGenerator;
     [SerializeField] private int chunkWidth = 16;
     [SerializeField] private int chunkHeight = 16;
     [SerializeField] private int chunkDepth = 16;
@@ -15,10 +16,11 @@ public class WorldManager : MonoBehaviour
         world = new World(chunkWidth, chunkHeight, chunkDepth);
         worldRenderer.Initialize(world);
         playerInteraction.Initialize(world);
+        worldGenerator = new WorldGenerator();
     }
 
     void Start()
     {
-        world.SetBlock(new Vector3Int(20, 0, 5), BlockType.Stone);
+        worldGenerator.Generate(world);
     }
 }
