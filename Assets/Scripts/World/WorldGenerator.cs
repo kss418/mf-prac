@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 [System.Serializable]
@@ -6,18 +7,28 @@ public class WorldGenerator
     [SerializeField] float frequency = 0.05f;
     [SerializeField] int amplitude = 10;
     [SerializeField] int baseHeight = 3;
+    private World world;
 
-    public void Generate(World world)
+    public void Initialize(World world)
     {
-        for (int x = 0; x < 64; x++)
+        this.world = world;
+    }
+
+    public void GenerateChunk(Vector3Int chunkIndex)
+    {
+        Vector3Int origin = world.ChunkToGrid(chunkIndex);
+        for (int x = 0; x < world.chunkWidth; x++)
         {
-            for (int z = 0; z < 64; z++)
-            {
-                int height = GetHeight(x, z);
-                for (int y = 0; y < height; y++)
+            for (int z = 0; z < world.chunkDepth; z++)
+            {   
+                int height = GetHeight(origin.x + x, origin.z + z);
+                for (int y = 0; y < world.chunkHeight; y++)
                 {
-                    Vector3Int index = new Vector3Int(x, y, z);
-                    world.SetBlock(index, y < 2 ? BlockType.Stone : BlockType.Dirt);
+                    if (origin.y + y > height)
+                        break;
+
+                    Vector3Int index = new Vector3Int(origin.x + x, origin.y + y, origin.z + z);
+                    world.SetBlock(index, index.y < height - 1 ? BlockType.Stone : BlockType.Dirt);
                 }
             }
         }

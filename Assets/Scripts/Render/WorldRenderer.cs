@@ -35,7 +35,7 @@ public class WorldRenderer : MonoBehaviour
         dirtyChunks.Clear();
     }
 
-    private void AddDirtyChunks(Vector3Int index)
+    public void AddDirtyChunks(Vector3Int index)
     {
         Vector3Int chunkIndex = world.GridToChunk(index);
         GetChunkRenderer(chunkIndex);
