@@ -4,11 +4,10 @@ public class WorldManager : MonoBehaviour
 {
     [SerializeField] private WorldRenderer worldRenderer;
     [SerializeField] private PlayerInteraction playerInteraction;
-    [UnityEngine.Serialization.FormerlySerializedAs("worldGenerator")]
     [SerializeField] private TerrainGenerator terrainGenerator;
     [SerializeField] private ChunkGenerator chunkGenerator;
-    [UnityEngine.Serialization.FormerlySerializedAs("playerChunk")]
     [SerializeField] private PlayerChunkQuery playerChunkQuery;
+    [SerializeField] private ChunkLoader chunkLoader;
 
     [SerializeField] private int chunkWidth = 16;
     [SerializeField] private int chunkHeight = 16;
@@ -24,5 +23,6 @@ public class WorldManager : MonoBehaviour
         terrainGenerator.Initialize(world);
         playerChunkQuery.Initialize(world);
         chunkGenerator.Initialize(terrainGenerator, playerChunkQuery);
+        chunkLoader.Initialize(playerChunkQuery, worldRenderer);
     }
 }

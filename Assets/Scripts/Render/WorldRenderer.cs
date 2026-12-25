@@ -38,13 +38,22 @@ public class WorldRenderer : MonoBehaviour
     public void MarkDirtyChunks(Vector3Int index)
     {
         Vector3Int chunkIndex = world.GridToChunk(index);
-        GetOrCreateChunkRenderer(chunkIndex);
-        dirtyChunks.Add(chunkIndex);
+        TryMarkDirtyChunk(chunkIndex);
 
         foreach (var dir in Vector3IntUtility.faceDirections)
-            dirtyChunks.Add(world.GridToChunk(index + dir));
+            TryMarkDirtyChunk(world.GridToChunk(index + dir));
     }
 
+    public void MarkDirtyChunkIndex(Vector3Int chunkIndex) 
+    {
+        TryMarkDirtyChunk(chunkIndex);
+        foreach (var dir in Vector3IntUtility.faceDirections)
+        {
+            Vector3Int nextChunkIndex = chunkIndex + dir;
+            TryMarkDirtyChunk(nextChunkIndex);
+        } 
+    }
+                
     public bool RemoveChunkRenderer(Vector3Int chunkIndex)
     {
         if (_chunks.TryGetValue(chunkIndex, out ChunkRenderer chunk))
@@ -54,6 +63,44 @@ public class WorldRenderer : MonoBehaviour
         }
         
         return false;
+    }
+
+    public void CollectLoadedChunk(List<Vector3Int> list)
+    {
+        foreach (var vector in _chunks.Keys)
+        {
+            list.Add(vector);
+        }
+    }
+
+    public bool ContainsChunk(Vector3Int chunkIndex)
+    {
+        return FindChunkRenderer(chunkIndex) != null;
+    }
+
+    private bool TryMarkDirtyChunk(Vector3Int chunkIndex)
+    {
+        if (!ContainsChunk(chunkIndex))
+            return false;
+        dirtyChunks.Add(chunkIndex);
+        return true;
+    }
+
+    public ChunkRenderer CreateChunkRenderer(Vector3Int chunkIndex)
+    {
+        GameObject obj = new GameObject($"Chunk {chunkIndex}");
+
+        obj.transform.SetParent(transform, false);
+        obj.transform.localPosition = world.ChunkToGrid(chunkIndex);
+        obj.tag = "Mineable";
+
+        ChunkRenderer chunk = obj.AddComponent<ChunkRenderer>();
+        chunk.Initialize(world, chunkIndex, atlasManager);
+
+        obj.GetComponent<MeshRenderer>().sharedMaterial = atlasManager.material;
+        _chunks.Add(chunkIndex, chunk);
+        MarkDirtyChunkIndex(chunkIndex);
+        return chunk;
     }
 
     private ChunkRenderer FindChunkRenderer(Vector3Int chunkIndex)
@@ -67,22 +114,6 @@ public class WorldRenderer : MonoBehaviour
     {   
         if (!chunks.TryGetValue(chunkIndex, out ChunkRenderer chunk))
             chunk = CreateChunkRenderer(chunkIndex);
-        return chunk;
-    }
-
-    private ChunkRenderer CreateChunkRenderer(Vector3Int chunkIndex)
-    {
-        GameObject obj = new GameObject($"Chunk {chunkIndex}");
-
-        obj.transform.SetParent(transform, false);
-        obj.transform.localPosition = world.ChunkToGrid(chunkIndex);
-        obj.tag = "Mineable";
-
-        ChunkRenderer chunk = obj.AddComponent<ChunkRenderer>();
-        chunk.Initialize(world, chunkIndex, atlasManager);
-
-        obj.GetComponent<MeshRenderer>().sharedMaterial = atlasManager.material;
-        _chunks.Add(chunkIndex, chunk);
         return chunk;
     }
 }

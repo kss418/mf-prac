@@ -6,7 +6,6 @@ public class ChunkGenerator : MonoBehaviour
     [SerializeField] private Transform player;
     [SerializeField] private int generateDistance = 2;
 
-    private World world;
     private TerrainGenerator terrainGenerator;
     private PlayerChunkQuery playerChunkQuery;
 
