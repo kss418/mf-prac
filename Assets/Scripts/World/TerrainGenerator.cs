@@ -2,7 +2,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 
 [System.Serializable]
-public class WorldGenerator
+public class TerrainGenerator
 {
     [SerializeField] float frequency = 0.05f;
     [SerializeField] int amplitude = 10;

@@ -30,7 +30,7 @@ public class World
         if (GetBlock(index) == type)
             return;
 
-        Chunk chunk = GetChunk(GridToChunk(index));
+        Chunk chunk = GetOrCreateChunk(GridToChunk(index));
         chunk.SetBlock(GridToLocalIndex(index), type);
         blockChanged?.Invoke(index);
     }
@@ -83,7 +83,7 @@ public class World
         return false;
     }
     
-    private Chunk GetChunk(Vector3Int chunkIndex)
+    private Chunk GetOrCreateChunk(Vector3Int chunkIndex)
     {
         if (!chunks.TryGetValue(chunkIndex, out Chunk chunk))
         {
