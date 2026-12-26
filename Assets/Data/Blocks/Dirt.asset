@@ -12,8 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00ccd282151d72441a1b61bef19e7ad2, type: 3}
   m_Name: Dirt
   m_EditorClassIdentifier: Assembly-CSharp::BlockData
-  id: 1
-  itemName: "\uD759"
-  icon: {fileID: 21300000, guid: 97806d4357ed8cc40aeb3a4d73c654a3, type: 3}
-  maxStack: 64
   type: 1
+  textureIndex: 0
+  dropItem: {fileID: 11400000, guid: e1652a718ec6490187b3fea3bac0102c, type: 2}

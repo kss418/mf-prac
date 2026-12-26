@@ -14,11 +14,11 @@ public class WorldManager : MonoBehaviour
 
     public World world { get; private set; }
 
-    public void Initialize()
+    public void Initialize(BlockRegistry blockRegistry)
     {
         world = new World(chunkWidth, chunkHeight, chunkDepth);
 
-        worldRenderer.Initialize(world);
+        worldRenderer.Initialize(world, blockRegistry);
         terrainGenerator.Initialize(world);
         playerChunkQuery.Initialize(world);
         chunkGenerator.Initialize(terrainGenerator, playerChunkQuery);

@@ -8,6 +8,12 @@ public class AtlasManager
     [SerializeField] private Material _material;
 
     public Material material => _material;
+    private BlockRegistry blockRegistry;
+
+    public void Initialize(BlockRegistry blockRegistry)
+    {
+        this.blockRegistry = blockRegistry;
+    }
 
     public AtlasManager(int width, int height)
     {
@@ -46,7 +52,7 @@ public class AtlasManager
 
     private Vector2Int GetPosition(BlockType type)
     {
-        int index = (int)type - 1;
+        int index = blockRegistry.GetBlock(type).textureIndex;
         return new Vector2Int(index % width, index / width);
     }
 }

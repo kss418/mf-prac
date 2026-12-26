@@ -11,20 +11,21 @@ public class PlayerInteraction : MonoBehaviour
     private World world;
     private Inventory inventory;
     private BlockRegistry blockRegistry;
+    private BlockItemData placementItem;
 
     private bool breakRequested;
     private bool placeRequested;
 
-    
-
     public void Initialize(
         World world, 
         Inventory inventory,
-        BlockRegistry blockRegistry)
+        BlockRegistry blockRegistry,
+        BlockItemData placementItem)
     {
         this.world = world;
         this.inventory = inventory;
         this.blockRegistry = blockRegistry;
+        this.placementItem = placementItem;
     }
 
     void OnEnable()
@@ -75,6 +76,14 @@ public class PlayerInteraction : MonoBehaviour
         }
         
         Vector3Int index = WorldUtility.WorldToGrid(hit.point - hit.normal * 0.01f);
+        BlockType type = world.GetBlock(index);
+        if (type == BlockType.Air)
+            return;
+
+        ItemData drop = blockRegistry.GetBlock(type).dropItem;
+        if (drop != null && inventory.AddItems(drop, 1) != 1)
+            return;
+
         world.SetBlock(index, BlockType.Air);
     }
 
@@ -87,6 +96,7 @@ public class PlayerInteraction : MonoBehaviour
         if (Physics.CheckBox(center, Vector3.one * 0.49f))
             return;
 
-        world.TryPlaceBlock(index, BlockType.Stone);
+        if (placementItem != null && placementItem.placeBlock != null)
+            world.TryPlaceBlock(index, placementItem.placeBlock.type);
     }
 }

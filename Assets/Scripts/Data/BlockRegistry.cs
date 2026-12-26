@@ -1,5 +1,5 @@
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
 
 [System.Serializable]
 public class BlockRegistry
@@ -10,11 +10,11 @@ public class BlockRegistry
     public void Initialize()
     {
         blocks.Clear();
-        foreach (var data in blockData)
-            blocks.Add(data.type, data);
+        foreach (var block in blockData)
+            blocks.Add(block.type, block);
     }
 
-    public BlockData GetBlockData(BlockType type)
+    public BlockData GetBlock(BlockType type)
     {
         return blocks[type];
     }

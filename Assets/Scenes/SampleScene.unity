@@ -1311,6 +1311,10 @@ MonoBehaviour:
     blockData:
     - {fileID: 11400000, guid: 5c16c050ddd3c894bbae25dc6f2aa77c, type: 2}
     - {fileID: 11400000, guid: 0eb68274a919e13468e129bedf581bb7, type: 2}
+  itemRegistry:
+    itemData:
+    - {fileID: 11400000, guid: e1652a718ec6490187b3fea3bac0102c, type: 2}
+    - {fileID: 11400000, guid: 380f3cf9068f4cc6846d76d015e69552, type: 2}
 --- !u!1001 &1023764716942651948
 PrefabInstance:
   m_ObjectHideFlags: 0

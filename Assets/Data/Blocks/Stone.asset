@@ -12,8 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00ccd282151d72441a1b61bef19e7ad2, type: 3}
   m_Name: Stone
   m_EditorClassIdentifier: Assembly-CSharp::BlockData
-  id: 2
-  itemName: "\uB3CC"
-  icon: {fileID: 21300000, guid: be71549cbdde1b2408242fb0a8c42c94, type: 3}
-  maxStack: 64
   type: 2
+  textureIndex: 1
+  dropItem: {fileID: 11400000, guid: 380f3cf9068f4cc6846d76d015e69552, type: 2}

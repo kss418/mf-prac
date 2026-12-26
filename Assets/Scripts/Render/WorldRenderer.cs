@@ -11,9 +11,10 @@ public class WorldRenderer : MonoBehaviour
 
     public IReadOnlyDictionary<Vector3Int, ChunkRenderer> chunks => _chunks;
 
-    public void Initialize(World world)
+    public void Initialize(World world, BlockRegistry blockRegistry)
     {
         this.world = world;
+        atlasManager.Initialize(blockRegistry);
         world.blockChanged += MarkDirtyChunks;
     }
 
