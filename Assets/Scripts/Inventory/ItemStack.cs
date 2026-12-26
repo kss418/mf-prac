@@ -1,4 +1,5 @@
 using System;
+using UnityPipeline.Microsoft.CodeAnalysis.Diagnostics;
 
 public class ItemStack
 {
@@ -20,6 +21,15 @@ public class ItemStack
     public bool IsSameItem(ItemData data)
     {
         return !IsEmpty() && item == data;
+    }
+
+    public bool IsSame(ItemStack stack)
+    {
+        if (stack == null)
+            return false;
+        if (IsEmpty() && stack.IsEmpty())
+            return true;
+        return item == stack.item && count == stack.count;
     }
 
     public int Add(ItemData data, int value)
