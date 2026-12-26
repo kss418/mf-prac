@@ -1,15 +1,33 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerInventory : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private Inventory inventory = new();
+    private bool isInventoryOpen = false;
+    [SerializeField] private InputActionReference inventoryAction;
+
+    void OnEnable()
+    {
+        inventoryAction.action.Enable();
+    }
+
+    void OnDisable()
+    {
+        inventoryAction.action.Disable();
+    }
+
+    void Update()
     {
         
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OpenInventory()
+    {
+        
+    }
+
+    private void CloseInventory()
     {
         
     }

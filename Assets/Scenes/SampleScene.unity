@@ -308,6 +308,10 @@ MonoBehaviour:
   chunkGenerator: {fileID: 1907256921}
   playerChunkQuery: {fileID: 1892937020}
   chunkLoader: {fileID: 900098438}
+  blockRegistry:
+    blockData:
+    - {fileID: 11400000, guid: 5c16c050ddd3c894bbae25dc6f2aa77c, type: 2}
+    - {fileID: 11400000, guid: 0eb68274a919e13468e129bedf581bb7, type: 2}
   chunkWidth: 16
   chunkHeight: 16
   chunkDepth: 16
