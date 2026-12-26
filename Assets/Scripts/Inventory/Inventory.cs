@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 
@@ -6,6 +7,7 @@ public class Inventory
     private const int InventorySize = 36;
     private readonly ItemStack[] _slots = new ItemStack[InventorySize];
     public IReadOnlyList<ItemStack> slots => _slots;
+    public event Action<int> slotChanged;
 
     public Inventory()
     {
@@ -16,6 +18,8 @@ public class Inventory
     public void SwapSlots(int index1, int index2)
     {
         (_slots[index1], _slots[index2]) = (_slots[index2], _slots[index1]);
+        slotChanged?.Invoke(index1);
+        slotChanged?.Invoke(index2);
     }
 
     public bool IsEmptySlot(int index)
@@ -43,23 +47,26 @@ public class Inventory
     public int AddItems(ItemData data, int count)
     {
         int addCount = 0;
-        foreach (var slot in _slots)
+
+        for (int index = 0; index < _slots.Length && count > 0; index++)
         {
-            if (count <= 0)
-                break;
-            if (!slot.IsSameItem(data))
+            if (!_slots[index].IsSameItem(data))
                 continue;
-            
-            int currentCount = slot.Add(data, count);
+
+            int currentCount = _slots[index].Add(data, count);
+            if (currentCount != 0)
+                slotChanged?.Invoke(index);
+
             count -= currentCount;
             addCount += currentCount;
         }
 
-        foreach (var slot in _slots)
+        for (int index = 0; index < _slots.Length && count > 0; index++)
         {
-            if (count <= 0)
-                break;
-            int currentCount = slot.Add(data, count);
+            int currentCount = _slots[index].Add(data, count);
+            if (currentCount != 0)
+                slotChanged?.Invoke(index);
+
             count -= currentCount;
             addCount += currentCount;
         }
@@ -70,14 +77,17 @@ public class Inventory
     public int RemoveItems(ItemData data, int count)
     {
         int removeCount = 0;
-        foreach (var slot in _slots)
+
+        for (int index = 0; index < _slots.Length && count > 0; index++)
         {
-            if (count <= 0)
-                break;
-            int currentCount = slot.Remove(data, count);
+            int currentCount = _slots[index].Remove(data, count);
+            if (currentCount != 0)
+                slotChanged?.Invoke(index);
+
             count -= currentCount;
             removeCount += currentCount;
         }
+
         return removeCount;
     }
 
