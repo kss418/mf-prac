@@ -3,7 +3,6 @@ using UnityEngine.InputSystem;
 
 public class PlayerInventory : MonoBehaviour
 {
-    private Inventory inventory = new();
     private bool isInventoryOpen = false;
     [SerializeField] private InputActionReference inventoryAction;
 

@@ -7,12 +7,24 @@ public class PlayerInteraction : MonoBehaviour
     [SerializeField] private InputActionReference breakAction;
     [SerializeField] private InputActionReference placeAction;
     [SerializeField] private float maxDistance = 3f;
+
+    private World world;
+    private Inventory inventory;
+    private BlockRegistry blockRegistry;
+
     private bool breakRequested;
     private bool placeRequested;
-    private World world;
-    public void Initialize(World world)
+
+    
+
+    public void Initialize(
+        World world, 
+        Inventory inventory,
+        BlockRegistry blockRegistry)
     {
         this.world = world;
+        this.inventory = inventory;
+        this.blockRegistry = blockRegistry;
     }
 
     void OnEnable()
