@@ -16,7 +16,7 @@ public class SlotRenderer : MonoBehaviour
         else
             RenderMultiple(stack);
     }
-
+    
     private void RenderEmpty()
     {
         icon.enabled = false;

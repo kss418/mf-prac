@@ -10,6 +10,7 @@ public class PlayerInteraction : MonoBehaviour
 
     private World world;
     private Inventory inventory;
+    private PlayerInventory playerInventory;
     private BlockRegistry blockRegistry;
     private BlockItemData placementItem;
 
@@ -19,11 +20,13 @@ public class PlayerInteraction : MonoBehaviour
     public void Initialize(
         World world, 
         Inventory inventory,
+        PlayerInventory playerInventory,
         BlockRegistry blockRegistry,
         BlockItemData placementItem)
     {
         this.world = world;
         this.inventory = inventory;
+        this.playerInventory = playerInventory;
         this.blockRegistry = blockRegistry;
         this.placementItem = placementItem;
     }
