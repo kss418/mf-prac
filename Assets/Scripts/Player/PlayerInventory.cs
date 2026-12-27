@@ -8,7 +8,7 @@ public class PlayerInventory : MonoBehaviour
     [SerializeField] private InputActionReference wheelAction;
 
     public event Action<int> selectionChanged;
-    public int selectedIndex { get; private set; } = -1;
+    public int selectedIndex { get; private set; } = 0;
 
     void OnEnable()
     {

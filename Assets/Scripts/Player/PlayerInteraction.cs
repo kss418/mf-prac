@@ -12,7 +12,7 @@ public class PlayerInteraction : MonoBehaviour
     private Inventory inventory;
     private PlayerInventory playerInventory;
     private BlockRegistry blockRegistry;
-    private BlockItemData placementItem;
+
 
     private bool breakRequested;
     private bool placeRequested;
@@ -21,14 +21,12 @@ public class PlayerInteraction : MonoBehaviour
         World world, 
         Inventory inventory,
         PlayerInventory playerInventory,
-        BlockRegistry blockRegistry,
-        BlockItemData placementItem)
+        BlockRegistry blockRegistry)
     {
         this.world = world;
         this.inventory = inventory;
         this.playerInventory = playerInventory;
         this.blockRegistry = blockRegistry;
-        this.placementItem = placementItem;
     }
 
     void OnEnable()
@@ -99,7 +97,15 @@ public class PlayerInteraction : MonoBehaviour
         if (Physics.CheckBox(center, Vector3.one * 0.49f))
             return;
 
-        if (placementItem != null && placementItem.placeBlock != null)
-            world.TryPlaceBlock(index, placementItem.placeBlock.type);
+        int selectedSlot = playerInventory.selectedIndex;
+        ItemData data = inventory.GetItem(selectedSlot);
+
+        if (data is not BlockItemData blockItem)
+            return;
+        if (blockItem.placeBlock == null)
+            return;
+
+        if (world.TryPlaceBlock(index, blockItem.placeBlock.type))
+            inventory.RemoveFromSlot(selectedSlot, 1);
     }
 }

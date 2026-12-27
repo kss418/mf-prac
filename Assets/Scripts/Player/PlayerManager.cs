@@ -15,7 +15,6 @@ public class PlayerManager : MonoBehaviour
         ItemRegistry itemRegistry)
     {
         hotbarRenderer.Initialize(inventory, playerInventory);
-        var stone = itemRegistry.GetItem(ItemType.Stone) as BlockItemData;
-        playerInteraction.Initialize(world, inventory, playerInventory, blockRegistry, stone);
+        playerInteraction.Initialize(world, inventory, playerInventory, blockRegistry);
     }
 }
