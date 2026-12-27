@@ -94,7 +94,8 @@ public class Inventory
     public int RemoveFromSlot(int index, int count)
     {
         int removeCount = GetSlot(index).Remove(count);
-        slotChanged?.Invoke(index);
+        if (removeCount > 0)
+            slotChanged?.Invoke(index);
         return removeCount;
     }
 }

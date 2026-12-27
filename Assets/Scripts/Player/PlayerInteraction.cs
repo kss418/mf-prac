@@ -60,8 +60,7 @@ public class PlayerInteraction : MonoBehaviour
         {
             if (breakRequested)
                 BreakBlock(hit);
-
-            if (placeRequested)
+            else if (placeRequested)
                 PlaceBlock(hit);
         }
 
@@ -90,19 +89,19 @@ public class PlayerInteraction : MonoBehaviour
 
     void PlaceBlock(RaycastHit hit)
     {
-        Vector3 point = hit.point + hit.normal * 0.01f;
-        Vector3Int index = WorldUtility.WorldToGrid(point);
-        Vector3 center = WorldUtility.GridToWorld(index);
-
-        if (Physics.CheckBox(center, Vector3.one * 0.49f))
-            return;
-
         int selectedSlot = playerInventory.selectedIndex;
         ItemData data = inventory.GetItem(selectedSlot);
 
         if (data is not BlockItemData blockItem)
             return;
         if (blockItem.placeBlock == null)
+            return;
+            
+        Vector3 point = hit.point + hit.normal * 0.01f;
+        Vector3Int index = WorldUtility.WorldToGrid(point);
+        Vector3 center = WorldUtility.GridToWorld(index);
+
+        if (Physics.CheckBox(center, Vector3.one * 0.49f))
             return;
 
         if (world.TryPlaceBlock(index, blockItem.placeBlock.type))

@@ -12,6 +12,6 @@ public class GameManager : MonoBehaviour
         itemRegistry.Initialize();
         blockRegistry.Initialize();
         worldManager.Initialize(blockRegistry);
-        playerManager.Initialize(worldManager.world, blockRegistry, itemRegistry);
+        playerManager.Initialize(worldManager.world, blockRegistry);
     }
 }

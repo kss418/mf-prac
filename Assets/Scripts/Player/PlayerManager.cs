@@ -11,8 +11,7 @@ public class PlayerManager : MonoBehaviour
 
     public void Initialize(
         World world, 
-        BlockRegistry blockRegistry, 
-        ItemRegistry itemRegistry)
+        BlockRegistry blockRegistry)
     {
         hotbarRenderer.Initialize(inventory, playerInventory);
         playerInteraction.Initialize(world, inventory, playerInventory, blockRegistry);
