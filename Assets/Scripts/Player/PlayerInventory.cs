@@ -75,7 +75,7 @@ public class PlayerInventory : MonoBehaviour
     private void SetInventoryOpen(bool open)
     {
         isInventoryOpened = open;
-        inventoryImage.enabled = open;
+        inventoryImage.gameObject.SetActive(open);
 
         Cursor.lockState = open
             ? CursorLockMode.None

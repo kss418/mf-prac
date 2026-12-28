@@ -9,6 +9,7 @@ public class PlayerManager : MonoBehaviour
     [SerializeField] private PlayerMovement playerMovement;
     [SerializeField] private PlayerRotation playerRotation;
     [SerializeField] private CameraMovement cameraMovement;
+    [SerializeField] private InventoryRenderer inventoryRenderer;
 
     private Inventory inventory = new();
 
@@ -20,6 +21,7 @@ public class PlayerManager : MonoBehaviour
 
         hotbarRenderer.Initialize(inventory, playerInventory);
         playerInteraction.Initialize(world, inventory, playerInventory, blockRegistry);
+        inventoryRenderer.Initialize(inventory);
     }
 
     private void OnInventoryStateChanged(bool open)
