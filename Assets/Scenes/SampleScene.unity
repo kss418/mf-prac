@@ -916,6 +916,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerRotation
   moveSpeed: 0.5
+--- !u!114 &946622822 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1500356973252958071, guid: a104f32f5a8c8704a9a5aeafc0725ae5, type: 3}
+  m_PrefabInstance: {fileID: 1023764716942651948}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 946622815}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c167fb20c362534e935841c737f451f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
 --- !u!1 &1155896238
 GameObject:
   m_ObjectHideFlags: 0
@@ -1209,6 +1220,9 @@ MonoBehaviour:
   hotbarRenderer: {fileID: 581287656}
   playerInteraction: {fileID: 1523987988}
   playerInventory: {fileID: 224256263}
+  playerMovement: {fileID: 946622822}
+  playerRotation: {fileID: 946622821}
+  cameraMovement: {fileID: 330585548}
 --- !u!4 &1318982109
 Transform:
   m_ObjectHideFlags: 0

@@ -6,10 +6,6 @@ public class CameraMovement : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 0.5f;
     private Vector2 delta;
-    void Start()
-    {
-        
-    }
 
     void Update()
     {

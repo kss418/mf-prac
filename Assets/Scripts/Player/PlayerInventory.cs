@@ -11,6 +11,7 @@ public class PlayerInventory : MonoBehaviour
     [SerializeField] private Image inventoryImage;
 
     public event Action<int> selectionChanged;
+    public event Action<bool> inventoryStateChanged;
     public int selectedIndex { get; private set; } = 0;
     
     private bool isInventoryOpened = false;
@@ -81,5 +82,6 @@ public class PlayerInventory : MonoBehaviour
             : CursorLockMode.Locked;
 
         Cursor.visible = open;
+        inventoryStateChanged?.Invoke(open);
     }
 }
