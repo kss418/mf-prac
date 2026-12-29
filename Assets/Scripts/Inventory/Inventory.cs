@@ -20,7 +20,14 @@ public class Inventory
 
     public void LeftClickSlot(int index)
     {
-        SwapWithCursor(index);
+        ItemStack currentStack = _slots[index];
+        if (!cursorStack.IsSameItem(currentStack))
+            SwapWithCursor(index);
+        else
+        {
+            int count = AddFromSlot(index, cursorStack.GetCount());
+            RemoveFromCursor(count);
+        }
     }
 
     private void SwapWithCursor(int index)
@@ -106,11 +113,27 @@ public class Inventory
         return removeCount;
     }
 
+    public int AddFromSlot(int index, int count)
+    {
+        int addCount = GetSlot(index).Add(count);
+        if (addCount > 0)
+            slotChanged?.Invoke(index);
+        return addCount;
+    }
+
     public int RemoveFromSlot(int index, int count)
     {
         int removeCount = GetSlot(index).Remove(count);
         if (removeCount > 0)
             slotChanged?.Invoke(index);
+        return removeCount;
+    }
+
+    private int RemoveFromCursor(int count)
+    {
+        int removeCount = cursorStack.Remove(count);
+        if (removeCount > 0)
+            cursorChanged?.Invoke();
         return removeCount;
     }
 }

@@ -18,6 +18,10 @@ public class ItemStack
         return count;
     }
 
+    public bool IsSameItem(ItemStack stack)
+    {
+        return IsSameItem(stack.item);
+    }
     public bool IsSameItem(ItemData data)
     {
         return !IsEmpty() && item == data;
@@ -37,23 +41,31 @@ public class ItemStack
         if (data == null || value <= 0)
             return 0;
 
-        if (!IsEmpty() && item != data)
-            return 0;
-
-        int addCount = Math.Min(value, data.maxStack - count);
-        if (addCount <= 0)
+        if (!IsEmpty() && !IsSameItem(data))
             return 0;
 
         item = data;
-        count += addCount;
-        return addCount;
+        return Add(value);
     }
 
     public int Remove(ItemData data, int value)
-    {
-        if (data == null || !IsSameItem(data))
-            return 0;
+        {
+            if (data == null || !IsSameItem(data))
+                return 0;
         return Remove(value);
+    }
+
+    public int Add(int value)
+    {
+        if (value <= 0)
+            return 0;
+        
+        int addCount = Math.Min(value, item.maxStack - count);
+        if (addCount <= 0)
+            return 0;
+        
+        count += addCount;
+        return addCount;
     }
 
     public int Remove(int value)
