@@ -1,10 +1,11 @@
 using System;
-using UnityPipeline.Microsoft.CodeAnalysis.Diagnostics;
+using UnityEngine;
 
 public class ItemStack
 {
     public ItemData item { get; private set; }
     private int count;
+    public event Action changed;
 
     public bool IsEmpty()
     {
@@ -16,6 +17,28 @@ public class ItemStack
         if(IsEmpty())
             return 0;
         return count;
+    }
+
+    public void Swap(ItemStack other)
+    {
+        if (other == null || other == this)
+            return;
+        
+        (item, other.item) = (other.item, item);
+        (count, other.count) = (other.count, count);
+
+        changed?.Invoke();
+        other.changed?.Invoke();
+    }
+
+    public int MoveTo(ItemStack target, int value)
+    {
+        if (target == null || target == this || IsEmpty())
+            return 0;
+
+        int addCount = target.Add(item, Math.Min(value, GetCount()));
+        Remove(addCount);
+        return addCount;
     }
 
     public bool IsSameItem(ItemStack stack)
@@ -49,15 +72,15 @@ public class ItemStack
     }
 
     public int Remove(ItemData data, int value)
-        {
-            if (data == null || !IsSameItem(data))
-                return 0;
+    {
+        if (data == null || !IsSameItem(data))
+            return 0;
         return Remove(value);
     }
 
     public int Add(int value)
     {
-        if (value <= 0)
+        if (item == null || value <= 0)
             return 0;
         
         int addCount = Math.Min(value, item.maxStack - count);
@@ -65,12 +88,13 @@ public class ItemStack
             return 0;
         
         count += addCount;
+        changed?.Invoke();
         return addCount;
     }
 
     public int Remove(int value)
     {
-        if (value <= 0)
+        if (item == null || value <= 0)
             return 0;
 
         int removeCount = Math.Min(value, count);
@@ -78,6 +102,7 @@ public class ItemStack
         if (count == 0)
             item = null;
 
+        changed?.Invoke();
         return removeCount;
     }
 }

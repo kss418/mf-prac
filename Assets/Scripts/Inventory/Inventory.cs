@@ -9,8 +9,6 @@ public class Inventory
     public ItemStack cursorStack { get; private set; } = new();
 
     public IReadOnlyList<ItemStack> slots => _slots;
-    public event Action<int> slotChanged;
-    public event Action cursorChanged;
 
     public Inventory()
     {
@@ -20,28 +18,11 @@ public class Inventory
 
     public void LeftClickSlot(int index)
     {
-        ItemStack currentStack = _slots[index];
-        if (!cursorStack.IsSameItem(currentStack))
-            SwapWithCursor(index);
+        ItemStack slot = _slots[index];
+        if (cursorStack.IsSameItem(slot))
+            cursorStack.MoveTo(slot, cursorStack.GetCount());
         else
-        {
-            int count = AddFromSlot(index, cursorStack.GetCount());
-            RemoveFromCursor(count);
-        }
-    }
-
-    private void SwapWithCursor(int index)
-    {
-        (_slots[index], cursorStack) = (cursorStack, _slots[index]);
-        slotChanged?.Invoke(index);
-        cursorChanged?.Invoke();
-    }
-
-    private void SwapSlots(int index1, int index2)
-    {
-        (_slots[index1], _slots[index2]) = (_slots[index2], _slots[index1]);
-        slotChanged?.Invoke(index1);
-        slotChanged?.Invoke(index2);
+            slot.Swap(cursorStack);
     }
 
     public bool IsEmptySlot(int index)
@@ -76,9 +57,6 @@ public class Inventory
                 continue;
 
             int currentCount = _slots[index].Add(data, count);
-            if (currentCount != 0)
-                slotChanged?.Invoke(index);
-
             count -= currentCount;
             addCount += currentCount;
         }
@@ -86,9 +64,6 @@ public class Inventory
         for (int index = 0; index < _slots.Length && count > 0; index++)
         {
             int currentCount = _slots[index].Add(data, count);
-            if (currentCount != 0)
-                slotChanged?.Invoke(index);
-
             count -= currentCount;
             addCount += currentCount;
         }
@@ -103,9 +78,6 @@ public class Inventory
         for (int index = 0; index < _slots.Length && count > 0; index++)
         {
             int currentCount = _slots[index].Remove(data, count);
-            if (currentCount != 0)
-                slotChanged?.Invoke(index);
-
             count -= currentCount;
             removeCount += currentCount;
         }
@@ -116,24 +88,18 @@ public class Inventory
     public int AddFromSlot(int index, int count)
     {
         int addCount = GetSlot(index).Add(count);
-        if (addCount > 0)
-            slotChanged?.Invoke(index);
         return addCount;
     }
 
     public int RemoveFromSlot(int index, int count)
     {
         int removeCount = GetSlot(index).Remove(count);
-        if (removeCount > 0)
-            slotChanged?.Invoke(index);
         return removeCount;
     }
 
     private int RemoveFromCursor(int count)
     {
         int removeCount = cursorStack.Remove(count);
-        if (removeCount > 0)
-            cursorChanged?.Invoke();
         return removeCount;
     }
 }

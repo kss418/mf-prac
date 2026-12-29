@@ -23,12 +23,10 @@ public class InventoryRenderer : MonoBehaviour
             Transform parent = index < 9 ? hotbarGrid : inventoryGrid;
             slots[index] = Instantiate(slotPrefab, parent, false);
             slots[index].GetComponent<SlotInput>().Initialize(index, OnSlotClicked);
-            RenderSlot(index);
+            slots[index].Initialize(inventory.GetSlot(index));
         }
 
-        inventory.slotChanged += RenderSlot;
-        inventory.cursorChanged += RenderCursor;
-        RenderCursor();
+        cursorRenderer.Initialize(inventory.cursorStack);
     }
 
     private void LateUpdate()
@@ -39,30 +37,11 @@ public class InventoryRenderer : MonoBehaviour
             Mouse.current.position.ReadValue();
     }
 
-    private void RenderCursor()
-    {
-        cursorRenderer.Render(inventory.cursorStack);    
-    }
-
-    private void RenderSlot(int index)
-    {
-        slots[index].Render(inventory.GetSlot(index));
-    }
-
     private void OnSlotClicked(
         int index, 
         PointerEventData.InputButton button)
     {
         if (button == PointerEventData.InputButton.Left)
             inventory.LeftClickSlot(index);
-    }
-
-    private void OnDestroy()
-    {
-        if (inventory != null)
-        {
-            inventory.slotChanged -= RenderSlot;
-            inventory.cursorChanged -= RenderCursor;
-        }       
     }
 }

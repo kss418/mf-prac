@@ -8,15 +8,23 @@ public class SlotRenderer : MonoBehaviour
 {
     [SerializeField] private Image icon;
     [SerializeField] private TMP_Text countText;
+    private ItemStack stack;
 
-    public void Render(ItemStack stack)
+    public void Initialize(ItemStack stack)
+    {
+        this.stack = stack;
+        stack.changed += Render;
+        Render();
+    }
+
+    public void Render()
     {
         if (stack.IsEmpty())
             RenderEmpty();
         else if (stack.GetCount() == 1)
-            RenderOne(stack.item);
+            RenderOne();
         else
-            RenderMultiple(stack);
+            RenderMultiple();
     }
     
     private void RenderEmpty()
@@ -25,18 +33,24 @@ public class SlotRenderer : MonoBehaviour
         countText.enabled = false;
     }
 
-    private void RenderOne(ItemData data)
+    private void RenderOne()
     {   
         icon.enabled = true;
         countText.enabled = false;
-        icon.sprite = data.icon;
+        icon.sprite = stack.item.icon;
     }
 
-    private void RenderMultiple(ItemStack stack)
+    private void RenderMultiple()
     {
         icon.enabled = true;
         countText.enabled = true;
         icon.sprite = stack.item.icon;
         countText.text = stack.GetCount().ToString();
+    }
+
+    private void OnDestroy()
+    {
+        if (stack != null)
+            stack.changed -= Render;
     }
 }
