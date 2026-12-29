@@ -6,8 +6,11 @@ public class Inventory
 {
     private const int InventorySize = 36;
     private readonly ItemStack[] _slots = new ItemStack[InventorySize];
+    public ItemStack cursorStack { get; private set; } = new();
+
     public IReadOnlyList<ItemStack> slots => _slots;
     public event Action<int> slotChanged;
+    public event Action cursorChanged;
 
     public Inventory()
     {
@@ -15,7 +18,19 @@ public class Inventory
             _slots[index] = new ItemStack();
     }
 
-    public void SwapSlots(int index1, int index2)
+    public void LeftClickSlot(int index)
+    {
+        SwapWithCursor(index);
+    }
+
+    private void SwapWithCursor(int index)
+    {
+        (_slots[index], cursorStack) = (cursorStack, _slots[index]);
+        slotChanged?.Invoke(index);
+        cursorChanged?.Invoke();
+    }
+
+    private void SwapSlots(int index1, int index2)
     {
         (_slots[index1], _slots[index2]) = (_slots[index2], _slots[index1]);
         slotChanged?.Invoke(index1);
