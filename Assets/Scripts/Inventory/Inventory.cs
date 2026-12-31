@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 
 public class Inventory
@@ -20,9 +21,17 @@ public class Inventory
     {
         ItemStack slot = _slots[index];
         if (cursorStack.IsSameItem(slot))
-            cursorStack.MoveTo(slot, cursorStack.GetCount());
+            MoveAllToSlot(index);
         else
-            slot.Swap(cursorStack);
+            cursorStack.Swap(slot);
+    }
+
+    public void HandleRightClick(int index)
+    {
+        if (cursorStack.IsEmpty())
+            MoveHalfToCursor(index);
+        else
+            MoveToSlot(index, 1);
     }
 
     public bool IsEmptySlot(int index)
@@ -101,5 +110,25 @@ public class Inventory
     {
         int removeCount = cursorStack.Remove(count);
         return removeCount;
+    }
+
+    private int MoveToSlot(int index, int count)
+    {
+        return cursorStack.MoveTo(GetSlot(index), count);
+    }
+    
+    private int MoveAllToSlot(int index)
+    {
+        return cursorStack.MoveTo(GetSlot(index), cursorStack.GetCount());
+    }
+
+    private int MoveHalfToCursor(int index)
+    {
+        return GetSlot(index).MoveTo(cursorStack, (GetCount(index) + 1) / 2);
+    }
+
+    private int MoveToCursor(int index, int count)
+    {
+        return GetSlot(index).MoveTo(cursorStack, count);
     }
 }

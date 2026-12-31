@@ -21,7 +21,7 @@ public class ItemStack
 
     public void Swap(ItemStack other)
     {
-        if (other == null || other == this)
+        if (other == null || other == this || HasSameContents(other))
             return;
         
         (item, other.item) = (other.item, item);
@@ -37,6 +37,8 @@ public class ItemStack
             return 0;
 
         int addCount = target.Add(item, Math.Min(value, GetCount()), false);
+        if (addCount == 0)
+            return 0;
         Remove(addCount, false);
 
         changed?.Invoke();
