@@ -16,7 +16,7 @@ public class Inventory
             _slots[index] = new ItemStack();
     }
 
-    public void LeftClickSlot(int index)
+    public void HandleLeftClick(int index)
     {
         ItemStack slot = _slots[index];
         if (cursorStack.IsSameItem(slot))
@@ -85,7 +85,7 @@ public class Inventory
         return removeCount;
     }
 
-    public int AddFromSlot(int index, int count)
+    public int AddToSlot(int index, int count)
     {
         int addCount = GetSlot(index).Add(count);
         return addCount;

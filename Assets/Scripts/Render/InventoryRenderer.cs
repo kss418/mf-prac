@@ -42,6 +42,6 @@ public class InventoryRenderer : MonoBehaviour
         PointerEventData.InputButton button)
     {
         if (button == PointerEventData.InputButton.Left)
-            inventory.LeftClickSlot(index);
+            inventory.HandleLeftClick(index);
     }
 }

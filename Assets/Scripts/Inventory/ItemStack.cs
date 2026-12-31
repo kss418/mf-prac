@@ -36,8 +36,11 @@ public class ItemStack
         if (target == null || target == this || IsEmpty())
             return 0;
 
-        int addCount = target.Add(item, Math.Min(value, GetCount()));
-        Remove(addCount);
+        int addCount = target.Add(item, Math.Min(value, GetCount()), false);
+        Remove(addCount, false);
+
+        changed?.Invoke();
+        target.changed?.Invoke();
         return addCount;
     }
 
@@ -50,7 +53,7 @@ public class ItemStack
         return !IsEmpty() && item == data;
     }
 
-    public bool IsSame(ItemStack stack)
+    public bool HasSameContents(ItemStack stack)
     {
         if (stack == null)
             return false;
@@ -59,7 +62,7 @@ public class ItemStack
         return item == stack.item && count == stack.count;
     }
 
-    public int Add(ItemData data, int value)
+    public int Add(ItemData data, int value, bool doEvent = true)
     {
         if (data == null || value <= 0)
             return 0;
@@ -68,17 +71,17 @@ public class ItemStack
             return 0;
 
         item = data;
-        return Add(value);
+        return Add(value, doEvent);
     }
 
-    public int Remove(ItemData data, int value)
+    public int Remove(ItemData data, int value, bool doEvent = true)
     {
         if (data == null || !IsSameItem(data))
             return 0;
-        return Remove(value);
+        return Remove(value, doEvent);
     }
 
-    public int Add(int value)
+    public int Add(int value, bool doEvent = true)
     {
         if (item == null || value <= 0)
             return 0;
@@ -88,11 +91,13 @@ public class ItemStack
             return 0;
         
         count += addCount;
-        changed?.Invoke();
+
+        if (doEvent)
+            changed?.Invoke();
         return addCount;
     }
 
-    public int Remove(int value)
+    public int Remove(int value, bool doEvent = true)
     {
         if (item == null || value <= 0)
             return 0;
@@ -102,7 +107,8 @@ public class ItemStack
         if (count == 0)
             item = null;
 
-        changed?.Invoke();
+        if (doEvent)
+            changed?.Invoke();
         return removeCount;
     }
 }
